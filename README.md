@@ -8,6 +8,8 @@ promoted and rolled back **independently**.
 - **Quote** remote: live price calculator (material + machine time + setup fee) with breakdown.
 - **Host**: page shell that loads both remotes at runtime and survives either one being offline.
 
+**Live demo:** https://production-print3d-host-print3d-mf-truthsforge-ze.zephyrcloud.app/
+
 > Built with Spec-Driven Development (GitHub Spec Kit) and Claude Code. The specification,
 > technical decisions and task list live in [`specs/001-3d-print-quote/`](specs/001-3d-print-quote/),
 > governed by the project [constitution](.specify/memory/constitution.md).
@@ -32,6 +34,9 @@ promoted and rolled back **independently**.
 | Host    | `host/`    | `print3d-host`    | `print3d_host`    | —           | 3000     |
 | Quote   | `quote/`   | `print3d-quote`   | `print3d_quote`   | `./Quote`   | 3001     |
 | Catalog | `catalog/` | `print3d-catalog` | `print3d_catalog` | `./Catalog` | 3002     |
+
+**Full technical write-up: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** (runtime loading,
+resilience, cross-app contract, Zephyr resolution/environments, issues found, trade-offs).
 
 Key design decisions (full reasoning in [research.md](specs/001-3d-print-quote/research.md)):
 
@@ -86,6 +91,10 @@ own URL. Apps deploy to the `truthsforge` organization (set in [`zephyr.config.t
    at the version just deployed.
 3. Deploy the host: `pnpm build:host`. The build log shows
    `Resolved remotes: print3d_catalog → …production…` (environment URLs, not version URLs).
+4. Create a `production` environment for `print3d-host` too. Remotes need one because the host
+   references them by selector; the host needs one for a **stable public URL** (each build has its
+   own version URL) and for its own promotion/rollback:
+   `https://production-print3d-host-print3d-mf-truthsforge-ze.zephyrcloud.app/`.
 
 **Everyday:** `pnpm build` (catalog → quote → host).
 

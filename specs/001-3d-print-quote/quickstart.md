@@ -76,15 +76,19 @@ Resolved remotes:
   print3d_quote   → https://...production...print3d-quote.../remoteEntry.js
 ```
 
-Open the host URL printed at the end and repeat checks 3.1–3.3.
+Create a version-based `production` environment for `print3d-host` as well, so the page has a
+stable URL that survives host rebuilds:
+https://production-print3d-host-print3d-mf-truthsforge-ze.zephyrcloud.app/
+
+Open it and repeat checks 3.1–3.3.
 
 ## 5. Independent release, promotion and rollback (SC-004)
 
 1. Bump `quote/package.json` version (e.g. 1.0.1) and run `pnpm build:quote` only.
 2. Open the new quote version URL printed by the build: badge `quote v1.0.1` (preview).
-3. Reload the **host URL from step 4**: still `quote v1.0.0` (production not moved yet).
+3. Reload the **host production URL**: still `quote v1.0.0` (production not moved yet).
 4. Dashboard → `print3d-quote` → Environments → `production` → point at the new version.
-5. Reload the same host URL: badge `quote v1.0.1`. **The host was not rebuilt.**
+5. Reload the same host production URL: badge `quote v1.0.1`. **The host was not rebuilt.**
 6. Roll back `production` to the previous version → reload → `quote v1.0.0`.
 
 If step 5 does not change the badge, the selector-mode runtime resolution (research R9) is not
