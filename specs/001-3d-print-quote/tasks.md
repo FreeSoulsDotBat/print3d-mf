@@ -27,11 +27,11 @@ independently.
 
 **Purpose**: Create the catalog app and align workspace scripts and Zephyr config.
 
-- [ ] T001 Create `catalog/` app mirroring `quote/`: `catalog/package.json` (name `print3d-catalog`, version `1.0.0`), `catalog/tsconfig.json`, `catalog/.gitignore`, `catalog/src/index.ts`, `catalog/src/bootstrap.tsx`
-- [ ] T002 Add `catalog` to `pnpm-workspace.yaml` and rewrite root `package.json` scripts: `dev` (3 apps in parallel), `build` (`build:catalog && build:quote && build:host`), `build:catalog`, `build:quote`, `build:host`, `typecheck` (`pnpm -r typecheck`), `test` (`pnpm -r --if-present test`)
-- [ ] T003 [P] Add `typecheck` (`tsc --noEmit`) script to `host/package.json`, `quote/package.json`, `catalog/package.json`; add `test` (`node --test`) script to `quote/package.json` and `catalog/package.json`; allow `.ts` import extensions in `quote/tsconfig.json` and `catalog/tsconfig.json` for native type stripping (R6)
-- [ ] T004 [P] Set `dependencyUrlMode: 'selector'` in `zephyr.config.ts` with a comment linking research R9
-- [ ] T005 Run `pnpm install` so the workspace links `print3d-catalog`
+- [X] T001 Create `catalog/` app mirroring `quote/`: `catalog/package.json` (name `print3d-catalog`, version `1.0.0`), `catalog/tsconfig.json`, `catalog/.gitignore`, `catalog/src/index.ts`, `catalog/src/bootstrap.tsx`
+- [X] T002 Add `catalog` to `pnpm-workspace.yaml` and rewrite root `package.json` scripts: `dev` (3 apps in parallel), `build` (`build:catalog && build:quote && build:host`), `build:catalog`, `build:quote`, `build:host`, `typecheck` (`pnpm -r typecheck`), `test` (`pnpm -r --if-present test`)
+- [X] T003 [P] Add `typecheck` (`tsc --noEmit`) script to `host/package.json`, `quote/package.json`, `catalog/package.json`; add `test` (`node --test`) script to `quote/package.json` and `catalog/package.json`; allow `.ts` import extensions in `quote/tsconfig.json` and `catalog/tsconfig.json` for native type stripping (R6)
+- [X] T004 [P] Set `dependencyUrlMode: 'selector'` in `zephyr.config.ts` with a comment linking research R9
+- [X] T005 Run `pnpm install` so the workspace links `print3d-catalog`
 
 ---
 
@@ -41,15 +41,15 @@ independently.
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete.
 
-- [ ] T006 [P] Update `quote/rsbuild.config.ts`: expose `./Quote` → `./src/Quote.tsx` (replace `./button`), `dts: false`, `source.define.__APP_VERSION__` from `package.json`; delete `quote/src/Button.tsx`
-- [ ] T007 [P] Create `catalog/rsbuild.config.ts`: MF name `print3d_catalog`, `filename: 'remoteEntry.js'`, expose `./Catalog` → `./src/Catalog.tsx`, shared `react`/`react-dom`, `dts: false`, `__APP_VERSION__` define, `withZephyr()`, port 3002, `output.assetPrefix: 'auto'`
-- [ ] T008 [P] Update `host/rsbuild.config.ts`: add remote `print3d_catalog@http://localhost:3002/mf-manifest.json`, `dts: false`
-- [ ] T009 [P] Update `host/package.json` `zephyr:dependencies`: `print3d_catalog` → `print3d-catalog@production`, `print3d_quote` → `print3d-quote@production` (R9)
-- [ ] T010 [P] Create `host/src/remotes.d.ts` with module declarations from `contracts/exposed-modules.md`
-- [ ] T011 [P] Create `quote/src/env.d.ts` and `catalog/src/env.d.ts` declaring `__APP_VERSION__`
-- [ ] T012 [P] Create contract copies `catalog/src/events.ts` and `quote/src/events.ts` (`ModelSelectedDetail`, `MODEL_SELECTED_EVENT`) per `contracts/events.md`
-- [ ] T013 Create `host/src/ErrorBoundary.tsx` (class component with fallback prop) and `host/src/RemoteSection.tsx` (title + `Suspense` loading state + `ErrorBoundary` unavailable message) (R5)
-- [ ] T014 Rewrite `host/src/App.tsx` and `host/src/App.css`: header "TruthsForge Print Lab", two-column grid (stacked below 900px), each column a `RemoteSection` with `React.lazy(() => import('print3d_catalog/Catalog'))` / `import('print3d_quote/Quote')`; `p3d-host-` class prefix
+- [X] T006 [P] Update `quote/rsbuild.config.ts`: expose `./Quote` → `./src/Quote.tsx` (replace `./button`), `dts: false`, `source.define.__APP_VERSION__` from `package.json`; delete `quote/src/Button.tsx`
+- [X] T007 [P] Create `catalog/rsbuild.config.ts`: MF name `print3d_catalog`, `filename: 'remoteEntry.js'`, expose `./Catalog` → `./src/Catalog.tsx`, shared `react`/`react-dom`, `dts: false`, `__APP_VERSION__` define, `withZephyr()`, port 3002, `output.assetPrefix: 'auto'`
+- [X] T008 [P] Update `host/rsbuild.config.ts`: add remote `print3d_catalog@http://localhost:3002/mf-manifest.json`, `dts: false`
+- [X] T009 [P] Update `host/package.json` `zephyr:dependencies`: `print3d_catalog` → `print3d-catalog@production`, `print3d_quote` → `print3d-quote@production` (R9)
+- [X] T010 [P] Create `host/src/remotes.d.ts` with module declarations from `contracts/exposed-modules.md`
+- [X] T011 [P] Create `quote/src/env.d.ts` and `catalog/src/env.d.ts` declaring `__APP_VERSION__`
+- [X] T012 [P] Create contract copies `catalog/src/events.ts` and `quote/src/events.ts` (`ModelSelectedDetail`, `MODEL_SELECTED_EVENT`) per `contracts/events.md`
+- [X] T013 Create `host/src/ErrorBoundary.tsx` (class component with fallback prop) and `host/src/RemoteSection.tsx` (title + `Suspense` loading state + `ErrorBoundary` unavailable message) (R5)
+- [X] T014 Rewrite `host/src/App.tsx` and `host/src/App.css`: header "TruthsForge Print Lab", two-column grid (stacked below 900px), each column a `RemoteSection` with `React.lazy(() => import('print3d_catalog/Catalog'))` / `import('print3d_quote/Quote')`; `p3d-host-` class prefix
 
 **Checkpoint**: `pnpm dev` shows the header and two sections; sections whose remote has no
 component yet show the unavailable message instead of breaking the page.
@@ -65,14 +65,14 @@ qty 3 = $50.00; invalid inputs show range messages and hide the total.
 
 ### Tests for User Story 1
 
-- [ ] T015 [US1] Write `quote/src/pricing.test.ts`: reference breakdowns from data-model.md (qty 1 → 2000 cents, qty 3 → 5000), material switch, rounding of fractional cents, validation boundaries (0, negative, 5000/5000.1 g, 200/200.1 h, quantity 0/1/100/101/1.5); confirm it fails before T016
+- [X] T015 [US1] Write `quote/src/pricing.test.ts`: reference breakdowns from data-model.md (qty 1 → 2000 cents, qty 3 → 5000), material switch, rounding of fractional cents, validation boundaries (0, negative, 5000/5000.1 g, 200/200.1 h, quantity 0/1/100/101/1.5); confirm it fails before T016
 
 ### Implementation for User Story 1
 
-- [ ] T016 [US1] Implement `quote/src/pricing.ts`: `MATERIALS`, `MACHINE_RATE_PER_HOUR`, `SETUP_FEE`, `validateQuoteInput()`, `calculateQuote()` (integer cents), `formatUsd()`; make T015 pass
-- [ ] T017 [US1] Implement `quote/src/Quote.tsx`: controlled inputs (weight, print time, material select, quantity), live recalculation, per-field range messages, breakdown table (material, machine, quantity, setup, total), subject "Custom part"
-- [ ] T018 [P] [US1] Create `quote/src/Quote.css` with `p3d-quote-` prefixed classes
-- [ ] T019 [US1] Replace `quote/src/App.tsx` with a standalone page rendering `<Quote />`
+- [X] T016 [US1] Implement `quote/src/pricing.ts`: `MATERIALS`, `MACHINE_RATE_PER_HOUR`, `SETUP_FEE`, `validateQuoteInput()`, `calculateQuote()` (integer cents), `formatUsd()`; make T015 pass
+- [X] T017 [US1] Implement `quote/src/Quote.tsx`: controlled inputs (weight, print time, material select, quantity), live recalculation, per-field range messages, breakdown table (material, machine, quantity, setup, total), subject "Custom part"
+- [X] T018 [P] [US1] Create `quote/src/Quote.css` with `p3d-quote-` prefixed classes
+- [X] T019 [US1] Replace `quote/src/App.tsx` with a standalone page rendering `<Quote />`
 
 **Checkpoint**: US1 independently testable; `pnpm --filter=print3d-quote test` passes.
 
@@ -87,15 +87,15 @@ narrows by category; "All" restores.
 
 ### Tests for User Story 2
 
-- [ ] T020 [P] [US2] Write `catalog/src/filter.test.ts`: `'All'` returns 6; each category returns only its models; every category has ≥ 1 model
+- [X] T020 [P] [US2] Write `catalog/src/filter.test.ts`: `'All'` returns 6; each category returns only its models; every category has ≥ 1 model
 
 ### Implementation for User Story 2
 
-- [ ] T021 [P] [US2] Create `catalog/src/models.ts` with `Category`, `Model` types and the 6 seed models from data-model.md
-- [ ] T022 [US2] Implement `catalog/src/filter.ts` (`CATEGORIES`, `filterModels()`); make T020 pass
-- [ ] T023 [US2] Implement `catalog/src/Catalog.tsx`: filter buttons (All + categories) and cards (icon, name, category, weight, print time, suggested material)
-- [ ] T024 [P] [US2] Create `catalog/src/Catalog.css` with `p3d-catalog-` prefixed classes
-- [ ] T025 [US2] Create `catalog/src/App.tsx` standalone page rendering `<Catalog />`
+- [X] T021 [P] [US2] Create `catalog/src/models.ts` with `Category`, `Model` types and the 6 seed models from data-model.md
+- [X] T022 [US2] Implement `catalog/src/filter.ts` (`CATEGORIES`, `filterModels()`); make T020 pass
+- [X] T023 [US2] Implement `catalog/src/Catalog.tsx`: filter buttons (All + categories) and cards (icon, name, category, weight, print time, suggested material)
+- [X] T024 [P] [US2] Create `catalog/src/Catalog.css` with `p3d-catalog-` prefixed classes
+- [X] T025 [US2] Create `catalog/src/App.tsx` standalone page rendering `<Catalog />`
 
 **Checkpoint**: US1 and US2 both work standalone and inside the host (`pnpm dev`).
 

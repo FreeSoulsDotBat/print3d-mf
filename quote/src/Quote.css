@@ -1,0 +1,145 @@
+/* Quote remote styles. Every class is prefixed with p3d-quote- (Constitution IV). */
+.p3d-quote {
+  box-sizing: border-box;
+  padding: 24px;
+  border: 1px solid #263052;
+  border-radius: 16px;
+  background: #11172a;
+  color: #e6e9f2;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+.p3d-quote *,
+.p3d-quote *::before,
+.p3d-quote *::after {
+  box-sizing: border-box;
+}
+
+.p3d-quote-header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.p3d-quote-subject {
+  margin: 4px 0 20px;
+  color: #9aa3b8;
+}
+
+.p3d-quote-subject strong {
+  color: #22d3ee;
+}
+
+.p3d-quote-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 480px) {
+  .p3d-quote-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+.p3d-quote-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.p3d-quote-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #9aa3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.p3d-quote-input-wrap {
+  position: relative;
+  display: flex;
+}
+
+.p3d-quote-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #2f3a60;
+  border-radius: 10px;
+  background: #0b1020;
+  color: inherit;
+  font: inherit;
+}
+
+.p3d-quote-input-wrap .p3d-quote-input {
+  padding-right: 44px;
+}
+
+.p3d-quote-input:focus {
+  outline: 2px solid #7c5cff;
+  outline-offset: 1px;
+}
+
+.p3d-quote-input[aria-invalid='true'] {
+  border-color: #f87171;
+}
+
+.p3d-quote-unit {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #6b7590;
+  font-size: 0.85rem;
+  pointer-events: none;
+}
+
+.p3d-quote-error {
+  color: #f87171;
+  font-size: 0.8rem;
+}
+
+.p3d-quote-hint {
+  margin: 20px 0 0;
+  padding: 16px;
+  border-radius: 10px;
+  background: #0b1020;
+  color: #9aa3b8;
+  text-align: center;
+}
+
+.p3d-quote-breakdown {
+  width: 100%;
+  margin-top: 20px;
+  border-collapse: collapse;
+}
+
+.p3d-quote-breakdown th,
+.p3d-quote-breakdown td {
+  padding: 8px 0;
+  border-bottom: 1px solid #1e2742;
+  font-weight: 400;
+}
+
+.p3d-quote-breakdown th {
+  text-align: left;
+}
+
+.p3d-quote-breakdown td {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.p3d-quote-breakdown small {
+  display: block;
+  color: #6b7590;
+  font-size: 0.78rem;
+}
+
+.p3d-quote-total th,
+.p3d-quote-total td {
+  border-bottom: none;
+  padding-top: 14px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #ffffff;
+}

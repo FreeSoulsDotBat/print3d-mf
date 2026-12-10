@@ -1,0 +1,123 @@
+/* Catalog remote styles. Every class is prefixed with p3d-catalog- (Constitution IV). */
+.p3d-catalog {
+  box-sizing: border-box;
+  padding: 24px;
+  border: 1px solid #263052;
+  border-radius: 16px;
+  background: #11172a;
+  color: #e6e9f2;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+.p3d-catalog *,
+.p3d-catalog *::before,
+.p3d-catalog *::after {
+  box-sizing: border-box;
+}
+
+.p3d-catalog-header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.p3d-catalog-header p {
+  margin: 4px 0 16px;
+  color: #9aa3b8;
+}
+
+.p3d-catalog-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.p3d-catalog-filter {
+  padding: 6px 14px;
+  border: 1px solid #2f3a60;
+  border-radius: 999px;
+  background: transparent;
+  color: #c3c9d9;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.p3d-catalog-filter[aria-pressed='true'] {
+  border-color: #7c5cff;
+  background: #7c5cff;
+  color: #ffffff;
+}
+
+.p3d-catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.p3d-catalog-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+  height: 100%;
+  padding: 16px;
+  border: 1px solid #2f3a60;
+  border-radius: 12px;
+  background: #0b1020;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.p3d-catalog-card:hover {
+  border-color: #7c5cff;
+  transform: translateY(-2px);
+}
+
+.p3d-catalog-card:focus-visible {
+  outline: 2px solid #7c5cff;
+  outline-offset: 2px;
+}
+
+.p3d-catalog-card[aria-pressed='true'] {
+  border-color: #22d3ee;
+  box-shadow: 0 0 0 1px #22d3ee inset;
+}
+
+.p3d-catalog-icon {
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.p3d-catalog-name {
+  font-weight: 600;
+}
+
+.p3d-catalog-category {
+  font-size: 0.78rem;
+  color: #9aa3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.p3d-catalog-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.p3d-catalog-specs span {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #1a2240;
+  font-size: 0.78rem;
+  color: #c3c9d9;
+}

@@ -1,15 +1,18 @@
 {
   "name": "print3d-mf",
   "version": "1.0.0",
-  "description": "3D printing quote demo: Module Federation micro-frontends deployed with Zephyr Cloud",
+  "description": "TruthsForge Print Lab: 3D printing quote micro-frontends (Module Federation) deployed with Zephyr Cloud",
   "private": true,
   "scripts": {
-    "build": "pnpm build:quote && pnpm build:host",
+    "dev": "pnpm -r --parallel dev",
+    "build": "pnpm build:catalog && pnpm build:quote && pnpm build:host",
+    "build:catalog": "pnpm --filter=print3d-catalog build",
     "build:quote": "pnpm --filter=print3d-quote build",
     "build:host": "pnpm --filter=print3d-host build",
-    "dev": "pnpm --parallel --filter=print3d-quote --filter=print3d-host dev"
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r --if-present test"
   },
-  "keywords": ["rsbuild", "module-federation", "zephyr"],
+  "keywords": ["rsbuild", "module-federation", "zephyr", "spec-kit"],
   "author": "",
   "license": "MIT"
 }

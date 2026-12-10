@@ -62,6 +62,21 @@ Each entry records a technical decision, why it was made, and what was rejected.
   (Constitution V).
 - **Alternatives considered**: `react-error-boundary` (extra dependency for ~20 lines of code);
   Module Federation runtime `errorLoadRemote` hook (useful for retries/fallback URLs, overkill here).
+- **Finding during implementation (T014 checkpoint)**: with the default
+  `shareStrategy: 'version-first'`, the host fetched **every** remote's manifest at startup to
+  negotiate shared `react` versions; with both remotes offline the startup promise rejected
+  (`RUNTIME-003`, "Uncaught (in promise)") and the whole page stayed blank: the error boundary
+  never got a chance to render. Fix: `shareStrategy: 'loaded-first'` in the host, so a remote is
+  contacted only when its section renders and its failure is caught by that section's boundary.
+
+## R11. Zephyr only on production builds
+
+- **Decision**: Register `withZephyr()` only when Rsbuild runs `build`
+  (`defineConfig(({ command }) => ...)`); `rsbuild dev` stays fully local.
+- **Rationale**: Found during the T014 checkpoint: with the plugin always on, every dev-server
+  (re)build uploaded a new Zephyr version (`print3d-host...#10`, `#11`), polluting version history
+  and consuming the deployment quota.
+- **Alternatives considered**: an environment variable switch (extra convention to remember).
 
 ## R6. Unit testing business rules
 

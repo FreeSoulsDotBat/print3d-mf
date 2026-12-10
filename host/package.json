@@ -6,7 +6,8 @@
   "scripts": {
     "build": "rsbuild build",
     "dev": "rsbuild dev --open",
-    "preview": "rsbuild preview"
+    "preview": "rsbuild preview",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "react": "^19.2.0",
@@ -23,6 +24,7 @@
     "zephyr-rsbuild-plugin": "latest"
   },
   "zephyr:dependencies": {
-    "print3d_quote": "print3d-quote@*"
+    "print3d_catalog": "print3d-catalog@production",
+    "print3d_quote": "print3d-quote@production"
   }
 }
