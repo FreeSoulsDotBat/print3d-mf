@@ -45,6 +45,12 @@ describe('calculateQuote', () => {
     assert.equal(quote.total, quote.subtotal + quote.setupFee);
   });
 
+  it('prices TPU: 100 g / 5 h / qty 1 → $21.50 (spec 002, SC-001)', () => {
+    const quote = calculateQuote({ ...base, materialId: 'tpu' });
+    assert.equal(quote.materialPerUnit, 400);
+    assert.equal(quote.total, 2150);
+  });
+
   it('throws for an unknown material', () => {
     assert.throws(() => calculateQuote({ ...base, materialId: 'unobtainium' }));
   });
@@ -86,13 +92,14 @@ describe('validateQuoteInput', () => {
 });
 
 describe('catalog data', () => {
-  it('offers exactly PLA, PETG and Resin at the spec prices', () => {
+  it('offers PLA, PETG, Resin and TPU at the spec prices (TPU: spec 002)', () => {
     assert.deepEqual(
       MATERIALS.map((m) => [m.id, m.name, m.pricePerKgCents]),
       [
         ['pla', 'PLA', 2500],
         ['petg', 'PETG', 3000],
         ['resin', 'Resin', 4500],
+        ['tpu', 'TPU', 4000],
       ],
     );
   });
@@ -129,8 +136,12 @@ describe('applySelection', () => {
     assert.ok(!('quantity' in (applySelection(detail, 'pla') ?? {})));
   });
 
+  it('applies a TPU suggestion now that TPU is sold (spec 002)', () => {
+    assert.equal(applySelection({ ...detail, suggestedMaterial: 'tpu' }, 'pla')?.materialId, 'tpu');
+  });
+
   it('keeps the current material when the suggested one is unknown (newer catalog)', () => {
-    const patch = applySelection({ ...detail, suggestedMaterial: 'tpu' }, 'resin');
+    const patch = applySelection({ ...detail, suggestedMaterial: 'nylon' }, 'resin');
     assert.equal(patch?.materialId, 'resin');
     assert.equal(patch?.weightGrams, 120);
   });

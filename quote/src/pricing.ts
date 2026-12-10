@@ -16,6 +16,8 @@ export const MATERIALS: readonly Material[] = [
   { id: 'pla', name: 'PLA', pricePerKgCents: 2500 },
   { id: 'petg', name: 'PETG', pricePerKgCents: 3000 },
   { id: 'resin', name: 'Resin', pricePerKgCents: 4500 },
+  // Flexible material, added in spec 002 (quote v1.1.0).
+  { id: 'tpu', name: 'TPU', pricePerKgCents: 4000 },
 ];
 
 /** Machine time, per hour, in cents ($2.50/h). */
