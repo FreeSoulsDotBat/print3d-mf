@@ -8,7 +8,7 @@ importers:
 
   .: {}
 
-  consumer:
+  host:
     dependencies:
       react:
         specifier: ^19.2.0
@@ -42,7 +42,7 @@ importers:
         specifier: latest
         version: 1.10.0(@rsbuild/core@1.7.6)(@rspack/core@1.7.12(@swc/helpers@0.5.24))(supports-color@8.1.1)
 
-  provider:
+  quote:
     dependencies:
       react:
         specifier: ^19.2.0

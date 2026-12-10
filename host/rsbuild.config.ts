@@ -7,15 +7,15 @@ export default defineConfig({
   plugins: [
     pluginReact(),
     pluginModuleFederation({
-      name: 'federation_consumer',
+      name: 'print3d_host',
       remotes: {
-        federation_provider: 'federation_provider@http://localhost:3000/mf-manifest.json',
+        print3d_quote: 'print3d_quote@http://localhost:3001/mf-manifest.json',
       },
       shared: ['react', 'react-dom'],
     }),
     withZephyr(),
   ],
   server: {
-    port: 2000,
+    port: 3000,
   },
 });

@@ -10,7 +10,7 @@ export default defineConfig({
   plugins: [
     pluginReact(),
     pluginModuleFederation({
-      name: 'federation_provider',
+      name: 'print3d_quote',
       filename: 'remoteEntry.js',
       exposes: {
         './button': './src/Button.tsx',
@@ -20,6 +20,6 @@ export default defineConfig({
     withZephyr(),
   ],
   server: {
-    port: 3000,
+    port: 3001,
   },
 });

@@ -1,6 +1,6 @@
 packages:
-  - consumer
-  - provider
+  - host
+  - quote
 
 # Fails if trusted package stops being trusted
 trustPolicy: no-downgrade

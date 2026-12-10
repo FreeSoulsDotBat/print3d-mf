@@ -1,13 +1,13 @@
 {
-  "name": "mf-react-rsbuild",
+  "name": "print3d-mf",
   "version": "1.0.0",
-  "description": "Rsbuild Module Federation example with Zephyr",
+  "description": "3D printing quote demo: Module Federation micro-frontends deployed with Zephyr Cloud",
   "private": true,
   "scripts": {
-    "build": "pnpm build-provider && pnpm build-consumer",
-    "build-provider": "pnpm --filter=mf-react-rsbuild-provider build",
-    "build-consumer": "pnpm --filter=mf-react-rsbuild-consumer build",
-    "dev": "pnpm --filter=mf-react-rsbuild-provider dev & pnpm --filter=mf-react-rsbuild-consumer dev"
+    "build": "pnpm build:quote && pnpm build:host",
+    "build:quote": "pnpm --filter=print3d-quote build",
+    "build:host": "pnpm --filter=print3d-host build",
+    "dev": "pnpm --parallel --filter=print3d-quote --filter=print3d-host dev"
   },
   "keywords": ["rsbuild", "module-federation", "zephyr"],
   "author": "",

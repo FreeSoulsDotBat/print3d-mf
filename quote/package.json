@@ -1,5 +1,5 @@
 {
-  "name": "mf-react-rsbuild-consumer",
+  "name": "print3d-quote",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -21,8 +21,5 @@
     "@types/react-dom": "^19.2.2",
     "typescript": "^5.9.3",
     "zephyr-rsbuild-plugin": "latest"
-  },
-  "zephyr:dependencies": {
-    "federation_provider": "mf-react-rsbuild-provider@*"
   }
 }

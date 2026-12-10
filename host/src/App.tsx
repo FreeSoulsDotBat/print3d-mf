@@ -1,6 +1,6 @@
 import './App.css';
-// The remote component provided by federation_provider
-import ProviderButton from 'federation_provider/button';
+// Remote component exposed by print3d_quote
+import QuoteButton from 'print3d_quote/button';
 
 const App = () => {
   return (
@@ -8,7 +8,7 @@ const App = () => {
       <h1>Rsbuild with React</h1>
       <p>Start building amazing things with Rsbuild.</p>
       <div>
-        <ProviderButton />
+        <QuoteButton />
       </div>
     </div>
   );
