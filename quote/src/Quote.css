@@ -143,3 +143,24 @@
   font-weight: 700;
   color: #ffffff;
 }
+
+.p3d-quote-version {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 20px 0 0;
+  padding: 3px 10px;
+  border: 1px solid #263052;
+  border-radius: 999px;
+  color: #9aa3b8;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+}
+
+.p3d-quote-version::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #34d399;
+}

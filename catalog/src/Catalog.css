@@ -121,3 +121,24 @@
   font-size: 0.78rem;
   color: #c3c9d9;
 }
+
+.p3d-catalog-version {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 20px 0 0;
+  padding: 3px 10px;
+  border: 1px solid #263052;
+  border-radius: 999px;
+  color: #9aa3b8;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+}
+
+.p3d-catalog-version::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #34d399;
+}

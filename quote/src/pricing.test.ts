@@ -3,6 +3,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  applySelection,
   calculateQuote,
   formatUsd,
   MATERIALS,
@@ -103,4 +104,50 @@ describe('formatUsd', () => {
     assert.equal(formatUsd(83), '$0.83');
     assert.equal(formatUsd(123456), '$1,234.56');
   });
+});
+
+// Listener rules: specs/001-3d-print-quote/contracts/events.md
+describe('applySelection', () => {
+  const detail = {
+    modelId: 'desk-organizer',
+    modelName: 'Desk Organizer',
+    weightGrams: 120,
+    printHours: 6,
+    suggestedMaterial: 'petg',
+  };
+
+  it('returns weight, print time, material and model name from a valid payload', () => {
+    assert.deepEqual(applySelection(detail, 'pla'), {
+      weightGrams: 120,
+      printHours: 6,
+      materialId: 'petg',
+      modelName: 'Desk Organizer',
+    });
+  });
+
+  it('never touches quantity (the customer keeps the quantity they chose)', () => {
+    assert.ok(!('quantity' in (applySelection(detail, 'pla') ?? {})));
+  });
+
+  it('keeps the current material when the suggested one is unknown (newer catalog)', () => {
+    const patch = applySelection({ ...detail, suggestedMaterial: 'tpu' }, 'resin');
+    assert.equal(patch?.materialId, 'resin');
+    assert.equal(patch?.weightGrams, 120);
+  });
+
+  const invalidPayloads: Array<[string, unknown]> = [
+    ['undefined', undefined],
+    ['a string', 'desk-organizer'],
+    ['missing model name', { ...detail, modelName: undefined }],
+    ['empty model name', { ...detail, modelName: '' }],
+    ['zero weight', { ...detail, weightGrams: 0 }],
+    ['negative print time', { ...detail, printHours: -1 }],
+    ['non-numeric weight', { ...detail, weightGrams: '120' }],
+  ];
+
+  for (const [label, payload] of invalidPayloads) {
+    it(`ignores an invalid payload: ${label}`, () => {
+      assert.equal(applySelection(payload, 'pla'), null);
+    });
+  }
 });

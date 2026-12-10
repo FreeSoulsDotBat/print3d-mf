@@ -1,5 +1,7 @@
-import { useMemo, useState, type ChangeEvent } from 'react';
+import { useEffect, useMemo, useState, type ChangeEvent } from 'react';
+import { MODEL_SELECTED_EVENT } from './events.ts';
 import {
+  applySelection,
   calculateQuote,
   formatUsd,
   MACHINE_RATE_PER_HOUR,
@@ -19,11 +21,15 @@ type FormValues = {
 
 type Field = keyof FormValues;
 
-const INITIAL_VALUES: FormValues = {
+/** `modelName` is set by a catalog selection; null means the customer is quoting a custom part. */
+type FormState = FormValues & { modelName: string | null };
+
+const INITIAL_VALUES: FormState = {
   weightGrams: '',
   printHours: '',
   materialId: MATERIALS[0].id,
   quantity: '1',
+  modelName: null,
 };
 
 const toInput = (values: FormValues): QuoteInput => ({
@@ -38,8 +44,29 @@ const toInput = (values: FormValues): QuoteInput => ({
  * Contract: specs/001-3d-print-quote/contracts/exposed-modules.md
  */
 export default function Quote() {
-  const [values, setValues] = useState<FormValues>(INITIAL_VALUES);
+  const [values, setValues] = useState<FormState>(INITIAL_VALUES);
   const [touched, setTouched] = useState<Partial<Record<Field, boolean>>>({});
+
+  // Listen for catalog selections (US3). The quote never imports the catalog: it only knows
+  // the event contract, so either app can be deployed or be offline independently.
+  useEffect(() => {
+    const onModelSelected = (event: Event) => {
+      const { detail } = event as CustomEvent<unknown>;
+      setValues((current) => {
+        const patch = applySelection(detail, current.materialId);
+        if (!patch) return current; // invalid payload: ignore (contract listener rules)
+        return {
+          ...current, // keeps the customer's quantity
+          weightGrams: String(patch.weightGrams),
+          printHours: String(patch.printHours),
+          materialId: patch.materialId,
+          modelName: patch.modelName,
+        };
+      });
+    };
+    window.addEventListener(MODEL_SELECTED_EVENT, onModelSelected);
+    return () => window.removeEventListener(MODEL_SELECTED_EVENT, onModelSelected);
+  }, []);
 
   // Recalculated on every change: no "calculate" button (FR-012).
   const input = useMemo(() => toInput(values), [values]);
@@ -48,7 +75,12 @@ export default function Quote() {
   const material = MATERIALS.find((m) => m.id === values.materialId);
 
   const update = (field: Field) => (event: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
-    setValues((current) => ({ ...current, [field]: event.target.value }));
+    setValues((current) => ({
+      ...current,
+      [field]: event.target.value,
+      // Changing what is printed turns a catalog model into a custom part; quantity does not.
+      modelName: field === 'quantity' ? current.modelName : null,
+    }));
     setTouched((current) => ({ ...current, [field]: true }));
   };
 
@@ -86,7 +118,7 @@ export default function Quote() {
       <div className="p3d-quote-header">
         <h2>Instant quote</h2>
         <p className="p3d-quote-subject">
-          Quote for: <strong>Custom part</strong>
+          Quote for: <strong>{values.modelName ?? 'Custom part'}</strong>
         </p>
       </div>
 
@@ -151,6 +183,9 @@ export default function Quote() {
           Enter a valid weight, print time and quantity to see your price.
         </p>
       )}
+
+      {/* Which version of this remote is live (US4, FR-016). Injected at build time. */}
+      <p className="p3d-quote-version">quote v{__APP_VERSION__}</p>
     </div>
   );
 }

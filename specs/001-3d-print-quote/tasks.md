@@ -110,14 +110,14 @@ narrows by category; "All" restores.
 
 ### Tests for User Story 3
 
-- [ ] T026 [US3] Add tests to `quote/src/pricing.test.ts` for `applySelection()`: valid payload fills weight/hours/material/modelName and keeps quantity; unknown material keeps current material; invalid payload (missing fields, non-positive numbers) is ignored
+- [X] T026 [US3] Add tests to `quote/src/pricing.test.ts` for `applySelection()`: valid payload fills weight/hours/material/modelName and keeps quantity; unknown material keeps current material; invalid payload (missing fields, non-positive numbers) is ignored
 
 ### Implementation for User Story 3
 
-- [ ] T027 [US3] Implement `applySelection()` in `quote/src/pricing.ts`; make T026 pass
-- [ ] T028 [US3] In `catalog/src/Catalog.tsx`: track `selectedModelId`, highlight the selected card, dispatch `MODEL_SELECTED_EVENT` with `ModelSelectedDetail` on click
-- [ ] T029 [US3] In `quote/src/Quote.tsx`: subscribe to `MODEL_SELECTED_EVENT` (cleanup on unmount), apply via `applySelection()`, show model name as subject; editing weight/time/material resets subject to "Custom part"
-- [ ] T030 [US3] Add a "Simulate catalog selection" button to `quote/src/App.tsx` (standalone page only) that dispatches a sample payload
+- [X] T027 [US3] Implement `applySelection()` in `quote/src/pricing.ts`; make T026 pass
+- [X] T028 [US3] In `catalog/src/Catalog.tsx`: track `selectedModelId`, highlight the selected card, dispatch `MODEL_SELECTED_EVENT` with `ModelSelectedDetail` on click
+- [X] T029 [US3] In `quote/src/Quote.tsx`: subscribe to `MODEL_SELECTED_EVENT` (cleanup on unmount), apply via `applySelection()`, show model name as subject; editing weight/time/material resets subject to "Custom part"
+- [X] T030 [US3] Add a "Simulate catalog selection" button to `quote/src/App.tsx` (standalone page only) that dispatches a sample payload
 
 **Checkpoint**: Full customer journey works locally across both remotes.
 
@@ -130,8 +130,8 @@ narrows by category; "All" restores.
 **Independent Test**: Badges `catalog v1.0.0` / `quote v1.0.0` visible; stopping one remote's dev
 server leaves the page usable with a friendly message in that section.
 
-- [ ] T031 [P] [US4] Add version badge (`catalog v{__APP_VERSION__}`) to `catalog/src/Catalog.tsx`
-- [ ] T032 [P] [US4] Add version badge (`quote v{__APP_VERSION__}`) to `quote/src/Quote.tsx`
+- [X] T031 [P] [US4] Add version badge (`catalog v{__APP_VERSION__}`) to `catalog/src/Catalog.tsx`
+- [X] T032 [P] [US4] Add version badge (`quote v{__APP_VERSION__}`) to `quote/src/Quote.tsx`
 - [ ] T033 [US4] Verify resilience per quickstart §3.4 (stop quote dev server, reload host) and loading state; adjust `host/src/RemoteSection.tsx` copy if needed
 
 **Checkpoint**: All four user stories pass their independent tests locally.
@@ -140,8 +140,8 @@ server leaves the page usable with a friendly message in that section.
 
 ## Phase 7: Polish, Deploy & Cross-Cutting Concerns
 
-- [ ] T034 Run quality gates: `pnpm typecheck` and `pnpm test` (fix any failure)
-- [ ] T035 [P] Rewrite `README.md`: purpose, architecture diagram (host + 2 remotes + event), apps/ports table, run locally, test, deploy order, release/promotion/rollback flow, link to `specs/001-3d-print-quote/` and the constitution
+- [X] T034 Run quality gates: `pnpm typecheck` and `pnpm test` (fix any failure)
+- [X] T035 [P] Rewrite `README.md`: purpose, architecture diagram (host + 2 remotes + event), apps/ports table, run locally, test, deploy order, release/promotion/rollback flow, link to `specs/001-3d-print-quote/` and the constitution
 - [ ] T036 Deploy remotes: `pnpm build:catalog && pnpm build:quote`; record version URLs
 - [ ] T037 Manual (Zephyr dashboard): create version-based `production` environment for `print3d-catalog` and `print3d-quote` pointing at the versions from T036
 - [ ] T038 Deploy host: `pnpm build:host`; confirm `Resolved remotes` shows environment URLs (quickstart §4); verify the deployed page end to end

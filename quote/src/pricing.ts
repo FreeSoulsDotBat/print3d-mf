@@ -111,3 +111,36 @@ const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' 
 export function formatUsd(cents: number): string {
   return usd.format(cents / 100);
 }
+
+/** Values the quote takes from a catalog selection. Quantity is intentionally absent. */
+export type SelectionPatch = {
+  weightGrams: number;
+  printHours: number;
+  materialId: string;
+  modelName: string;
+};
+
+const isPositiveNumber = (value: unknown): value is number =>
+  typeof value === 'number' && Number.isFinite(value) && value > 0;
+
+/**
+ * Turns a `print3d:catalog:model-selected` payload into form values.
+ * The payload comes from another app (possibly another version), so it is treated as
+ * untrusted input. Rules: specs/001-3d-print-quote/contracts/events.md (Listener rules)
+ * - Invalid payload → null (ignored).
+ * - Unknown suggested material → keep the customer's current material.
+ */
+export function applySelection(detail: unknown, currentMaterialId: string): SelectionPatch | null {
+  if (typeof detail !== 'object' || detail === null) return null;
+  const { modelName, weightGrams, printHours, suggestedMaterial } = detail as Record<string, unknown>;
+
+  if (typeof modelName !== 'string' || modelName.trim() === '') return null;
+  if (!isPositiveNumber(weightGrams) || !isPositiveNumber(printHours)) return null;
+
+  const materialId =
+    typeof suggestedMaterial === 'string' && findMaterial(suggestedMaterial)
+      ? suggestedMaterial
+      : currentMaterialId;
+
+  return { weightGrams, printHours, materialId, modelName };
+}
